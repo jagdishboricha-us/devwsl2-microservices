@@ -1,6 +1,6 @@
 {
-  "name": "dev-wsl-microservices",
-  "displayName": "dev-wsl-microservices",
+  "name": "dev-wsl2-microservices",
+  "displayName": "dev-wsl2-microservices",
   "description": "Native WSL2 alternative to Dev Containers for microservices",
   "version": "0.0.1",
   "engines": {
@@ -14,7 +14,7 @@
   "contributes": {
     "commands": [
       {
-        "command": "dev-wsl-microservices.helloWorld",
+        "command": "dev-wsl2-microservices.helloWorld",
         "title": "Hello World"
       }
     ]

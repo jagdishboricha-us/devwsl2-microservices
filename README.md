@@ -1,6 +1,6 @@
-# dev-wsl-microservices README
+# dev-wsl2-microservices README
 
-This is the README for your extension "dev-wsl-microservices". After writing up a brief description, we recommend including the following sections.
+This is the README for your extension "dev-wsl2-microservices". After writing up a brief description, we recommend including the following sections.
 
 ## Features
 

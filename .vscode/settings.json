@@ -11,6 +11,21 @@
     // Turn off tsc task auto detection since we have the necessary tasks as npm scripts
     "js/ts.tsc.autoDetect": "off",
     "cSpell.words": [
-        "rootfs"
+        "buildx",
+        "determins",
+        "devwsl2",
+        "Distros",
+        "esbuild",
+        "Evals",
+        "keyrings",
+        "NOPASSWD",
+        "passwordless",
+        "rootfs",
+        "unregistration",
+        "usermod",
+        "VHDX",
+        "WSLENV",
+        "wslpath",
+        "yarnrc"
     ]
 }

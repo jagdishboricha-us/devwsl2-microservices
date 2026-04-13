@@ -1,8 +1,13 @@
 {
-  "name": "dev-wsl2-microservices",
-  "displayName": "dev-wsl2-microservices",
+  "name": "devwsl2-microservices",
+  "displayName": "Develop WSL2 Microservices",
   "description": "Native WSL2 alternative to Dev Containers for microservices",
   "version": "0.0.1",
+  "publisher": "Eclatos",
+  "author": {
+    "name": "Jagdish Boricha",
+    "email": "jagdish.boricha@eclatos.com"
+  },
   "engines": {
     "vscode": "^1.110.0"
   },
@@ -11,13 +16,87 @@
   ],
   "activationEvents": [ ],
   "main": "./dist/extension.js",
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
   "contributes": {
+    "taskDefinitions": [
+      {
+        "type": "devwsl2",
+        "required": [
+          "task"
+        ],
+        "properties": {
+          "task": {
+            "type": "string",
+            "title": "DevWSL2",
+            "description": "The specific DevWSL2 task to execute"
+          }
+        }
+      }
+    ],
     "commands": [
       {
-        "command": "dev-wsl2-microservices.helloWorld",
-        "title": "Hello World"
+        "command": "devwsl2.unregisterEnvironment",
+        "title": "DevWSL2: Unregister WSL2 Development Environment"
+      },
+      {
+        "command": "devwsl2.runWorkspaceScript",
+        "title": "DevWSL2: Run Workspace Script"
+      },
+      {
+        "command": "devwsl2.provisionEnvironment",
+        "title": "DevWSL2: Provision WSL2 Development Environment"
+      },
+      {
+        "command": "devwsl2.openInWsl",
+        "title": "DevWSL2: Open in WSL"
+      },
+      {
+        "command": "devwsl2.getIpAddress",
+        "title": "DevWSL2: Get WSL2 IP Address"
+      },
+      {
+        "command": "devwsl2.terminateDistro",
+        "title": "DevWSL2: Terminate WSL2 Development Environment"
+      },
+      {
+        "command": "devwsl2.restartDistro",
+        "title": "DevWSL2: Restart WSL2 Development Environment"
       }
-    ]
+    ],
+    "configuration": {
+      "title": "Dev WSL2 Settings",
+      "type": "object",
+      "properties": {
+        "devwsl2.rootfsUrl": {
+          "type": "string",
+          "default": "https://cloud-images.ubuntu.com/wsl/releases/24.04/current/ubuntu-noble-wsl-amd64-24.04lts.rootfs.tar.gz",
+          "description": "URL for the Linux rootfs tarball."
+        },
+        "devwsl2.defaultUser": {
+          "type": "string",
+          "default": "developer",
+          "description": "Default non-root user to create inside the WSL2 instance."
+        },
+        "devwsl2.cacheDistros": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to cache WSL2 distributions."
+        },
+        "devwsl2.mountWorkspace": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether to mount the workspace directory in the WSL2 instance."
+        },
+        "devwsl2.preferTerminalForInteractive": {
+          "type": "boolean",
+          "default": false,
+          "description": "Default preference for mode. if mode is not set and command is not interactive, this preference determins."
+        }
+      }
+    }
   },
   "scripts": {
     "check-types": "tsc --noEmit",
@@ -34,15 +113,17 @@
     "vscode:prepublish": "npm run package"
   },
   "devDependencies": {
-    "@types/vscode": "^1.110.0",
     "@types/mocha": "^10.0.10",
     "@types/node": "22.x",
-    "typescript-eslint": "^8.56.1",
-    "eslint": "^9.39.3",
-    "esbuild": "^0.27.3",
-    "npm-run-all": "^4.1.5",
-    "typescript": "^5.9.3",
+    "@types/sinon": "^21.0.1",
+    "@types/vscode": "^1.110.0",
     "@vscode/test-cli": "^0.0.12",
-    "@vscode/test-electron": "^2.5.2"
+    "@vscode/test-electron": "^2.5.2",
+    "esbuild": "^0.27.3",
+    "eslint": "^9.39.3",
+    "npm-run-all": "^4.1.5",
+    "sinon": "^21.1.0",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.56.1"
   }
 }

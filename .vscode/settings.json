@@ -15,9 +15,12 @@
         "determins",
         "devwsl2",
         "Distros",
+        "dpkg",
         "esbuild",
         "Evals",
+        "Jumpstart",
         "keyrings",
+        "noninteractive",
         "NOPASSWD",
         "passwordless",
         "rootfs",
@@ -26,6 +29,7 @@
         "VHDX",
         "WSLENV",
         "wslpath",
-        "yarnrc"
+        "yarnrc",
+        "zxvf"
     ]
 }

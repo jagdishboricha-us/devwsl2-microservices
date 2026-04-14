@@ -9,6 +9,35 @@ export class WslManager {
     constructor() {
         this.distroName = wslBridge.getDistroName();
     }
+    
+    /** Copies the bundled .wsl2-scripts baseline into the active workspace.*/
+    public async copyBaselineScripts(extensionUri: vscode.Uri) {
+        const workspaceFolders = vscode.workspace.workspaceFolders;
+        if (!workspaceFolders) {
+            throw new Error("No active workspace found.");
+        }
+
+        const sourceUri = vscode.Uri.joinPath(extensionUri, '.wsl2-scripts');
+        const targetUri = vscode.Uri.joinPath(workspaceFolders[0].uri, '.wsl2-scripts');
+
+        // Check if target already exists to prevent accidental overwrites
+        try {
+            await vscode.workspace.fs.stat(targetUri);
+            const choice = await vscode.window.showWarningMessage(
+                "The .wsl2-scripts folder already exists. Overwrite with baseline?",
+                { modal: true },
+                "Yes", "No"
+            );
+            if (choice !== "Yes") {
+                return;
+            }
+        } catch {
+            // Folder doesn't exist, proceed with copy
+        }
+
+        await vscode.workspace.fs.copy(sourceUri, targetUri, { overwrite: true });
+        vscode.window.showInformationMessage("Toolchain baseline scripts copied successfully.");
+    }
 
     /** Provisions a dedicated WSL2 environment for the workspace */
     public async provisionEnvironment(storageUri: vscode.Uri, progress: vscode.Progress<{ message?: string; increment?: number }>) {

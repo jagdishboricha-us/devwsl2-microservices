@@ -4,9 +4,14 @@
   "description": "Native WSL2 alternative to Dev Containers for microservices",
   "version": "0.0.1",
   "publisher": "Eclatos",
+  "license": "MIT",
   "author": {
     "name": "Jagdish Boricha",
     "email": "jagdish.boricha@eclatos.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jagdishboricha-us/devwsl2-microservices.git"
   },
   "engines": {
     "vscode": "^1.110.0"
@@ -37,6 +42,10 @@
       }
     ],
     "commands": [
+      {
+        "command": "devwsl2.copyBaselineScripts",
+        "title": "DevWSL2: Copy Toolchain Baseline Scripts"
+      },
       {
         "command": "devwsl2.unregisterEnvironment",
         "title": "DevWSL2: Unregister WSL2 Development Environment"

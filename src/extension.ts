@@ -11,6 +11,15 @@ export function activate(context: vscode.ExtensionContext) {
 	const register = (id: string, cb: (...args: any[]) => any) =>
 		context.subscriptions.push(vscode.commands.registerCommand(id, cb));
 
+	// Inside activate(context: vscode.ExtensionContext)
+	register('devwsl2.copyBaselineScripts', async () => {
+		try {
+			await (new WslManager()).copyBaselineScripts(context.extensionUri);
+		} catch (error: any) {
+			vscode.window.showErrorMessage(`Failed to copy baseline: ${error.message}`);
+		}
+	});
+	
 	register('devwsl2.provisionEnvironment', () => executeAsyncTask("Provisioning...", (p) => (new WslManager()).provisionEnvironment(context.globalStorageUri, p)));
 
 	register('devwsl2.unregisterEnvironment', async () => {

@@ -317,7 +317,7 @@ Contributions, issues, and feature requests are highly welcome!
 2. Run `npm install` to install dependencies.
 3. Open the project in VS Code.
 4. Press `F5` to launch a new Extension Development Host window in debug mode.
-5. For troubleshooting reefer to [microservice developer cheat-sheet](.\cheet-sheet.md]).
+5. For troubleshooting reefer to [microservice developer cheat-sheet](cheat-sheet.md).
 
 ### Submitting a Pull Request
 
